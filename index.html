@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segun Falade | SaaS Copywriter Portfolio</title>
+    <style>
+        :root {
+            --primary-yellow: #f1c40f;
+            --dark-grey: #333;
+            --light-grey: #e0e0e0;
+            --bg-white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevents standard scroll for carousel effect */
+        }
+
+        /* Carousel Container */
+        .carousel-container {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            height: 100vh;
+            width: 900vw; /* 9 slides total */
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            background: var(--bg-white);
+        }
+
+        /* Typography */
+        h1, h2 { text-transform: uppercase; letter-spacing: 2px; }
+        .accent-box { background: var(--light-grey); border-radius: 20px; padding: 30px; max-width: 800px; }
+
+        /* Navigation Buttons */
+        .nav-btns {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            background: var(--dark-grey);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        button:hover { background: var(--primary-yellow); color: var(--dark-grey); }
+
+        /* Slide Specific Styles */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .profile-img { width: 250px; border-radius: 50%; border: 5px solid var(--primary-yellow); }
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container" id="carousel">
+        <section class="slide" style="background: url('assets/hero-bg.jpg') center/cover;">
+            <h1 style="font-size: 4rem;">Segun Falade's Portfolio</h1>
+            <h2 style="color: var(--primary-yellow); -webkit-text-stroke: 1px black;">SAAS COPYWRITER</h2>
+        </section>
+
+        <section class="slide">
+            <div class="grid-2">
+                <img src="assets/profile.jpg" alt="Segun Falade" class="profile-img">
+                <div>
+                    <h2>Introduction</h2>
+                    <p>Nice to meet you! Hi, this is Segun Falade. I help micro-SaaS founders turn "just another tool" into the product users swear was made for them.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>My Process</h2>
+            <div class="accent-box">
+                <ul>
+                    <li><strong>Getting Aligned:</strong> Digging into the brief.</li>
+                    <li><strong>Understanding Audience:</strong> Studying market and competition.</li>
+                    <li><strong>Creating the Game Plan:</strong> Mapping out strategy.</li>
+                    <li><strong>The Work:</strong> Clear, simple, grounded copy.</li>
+                    <li><strong>Refining:</strong> Shaping it together based on data.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>Brands + Credentials</h2>
+            <div class="grid-2">
+                <div class="accent-box">
+                    <h3>Brands</h3>
+                    <p>A-cube Trust Agency, Trainopedia, Clickrank, InsightTube, Sharesell.</p>
+                </div>
+                <div class="accent-box">
+                    <h3>Certifications</h3>
+                    <p>HubSpot Email Marketing, eMarketing Institute SEO, AWAI Direct-Response.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>Project 1: Trainopedia</h2>
+            <div class="accent-box">
+                <p><strong>Result:</strong> 10X increase in platform sign-ups.</p>
+                <a href="#">[Link to Google Doc]</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>Testimonials</h2>
+            <div class="grid-2">
+                <div class="accent-box">"..." - Rachel Augustine</div>
+                <div class="accent-box">"..." - Opeyemi Oyewo</div>
+            </div>
+        </section>
+
+        <section class="slide" style="background: var(--dark-grey); color: white;">
+            <h2>Contact Me</h2>
+            <p>Email: segun.faladey@gmail.com</p>
+            <p>LinkedIn: linkedin.com/in/segunfaladey</p>
+        </section>
+    </div>
+
+    <div class="nav-btns">
+        <button onclick="moveSlide(-1)">Prev</button>
+        <button onclick="moveSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 9;
+        const carousel = document.getElementById('carousel');
+
+        function moveSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            carousel.style.transform = `translateX(-${currentSlide * 100}vw)`;
+        }
+    </script>
+</body>
+</html>
